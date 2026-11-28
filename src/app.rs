@@ -281,6 +281,12 @@ impl App {
             }
             (Q, Md::CMD) => self.quit(),
             (Num0, Md::CMD) => self.mode = Mode::Archive { sel: 0 },
+            (F, m) if m.ctrl && !m.cmd && !m.alt => {
+                let f = !self.data.settings.filled;
+                self.data.settings.filled = f;
+                self.dirty = true;
+                macos::set_filled(f);
+            }
             (Plus | Equals, _) if m.cmd => self.zoom(ctx, 1.1),
             (Minus, _) if m.cmd => self.zoom(ctx, 1.0 / 1.1),
             (k, Md::CMD) => {
@@ -401,6 +407,9 @@ impl App {
             self.first_frame = false;
             macos::set_accessory();
             macos::configure_windows();
+            if self.data.settings.filled {
+                macos::set_filled(true);
+            }
             // Debug aid for screenshots: PAWEL_TODO_DEBUG_MODE=help|edit|new|spaces|archive|move
             match std::env::var("PAWEL_TODO_DEBUG_MODE").as_deref() {
                 Ok("help") => self.mode = Mode::Help,
@@ -1117,6 +1126,7 @@ impl App {
                         ("⌘1 … ⌘9   Tab", "przełącz przestrzeń"),
                         ("⌘N  /  ⌘,", "nowa przestrzeń  /  zarządzaj przestrzeniami"),
                         ("⌘+  ⌘−", "większy / mniejszy tekst"),
+                        ("⌃F  (fn⌃F)", "wypełnij ekran / przywróć rozmiar"),
                         ("Esc", "schowaj okno"),
                         ("⌘Q", "zakończ aplikację"),
                     ];

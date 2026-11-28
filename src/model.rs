@@ -85,6 +85,9 @@ pub struct Settings {
     pub hide_on_blur: bool,
     /// Modifiers of the global hotkeys, e.g. "ctrl+alt" → ⌃⌥1…9.
     pub hotkey_modifiers: String,
+    /// Window fills the screen (⌃F / fn⌃F).
+    #[serde(default)]
+    pub filled: bool,
 }
 
 impl Default for Settings {
@@ -93,6 +96,7 @@ impl Default for Settings {
             zoom: 1.0,
             hide_on_blur: true,
             hotkey_modifiers: "ctrl+alt".into(),
+            filled: false,
         }
     }
 }

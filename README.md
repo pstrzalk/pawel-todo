@@ -27,6 +27,7 @@ wiele przestrzeni, każda w swoim kolorze, wszystko z klawiatury.
 | ⌘1…⌘9, Tab | przełącz przestrzeń |
 | ⌘N / ⌘, | nowa przestrzeń / zarządzanie (nazwa, kolor ←/→, kolejność ⌥↑/↓) |
 | ⌘+ ⌘− | rozmiar tekstu (zapamiętywany) |
+| ⌃F (fn⌃F) | wypełnij ekran / przywróć rozmiar (zapamiętywane) |
 | Esc | schowaj okno · ⌘Q zakończ |
 
 ## Dane i ustawienia
